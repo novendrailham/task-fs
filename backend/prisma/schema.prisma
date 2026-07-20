@@ -1,0 +1,53 @@
+// Prisma schema for the Support Ticket System main API.
+// Database: SQLite (relational, migrations + relationships + seed data).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// A support ticket raised by a user.
+model Ticket {
+  id             Int      @id @default(autoincrement())
+  subject        String
+  description    String
+  // Stored as strings because SQLite has no native enum type.
+  // Allowed values are validated in the application layer (see ticket.constants.ts):
+  //   status:   OPEN | IN_PROGRESS | RESOLVED
+  //   priority: LOW | MEDIUM | HIGH
+  status         String   @default("OPEN")
+  priority       String   @default("MEDIUM")
+  requesterName  String
+  requesterEmail String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  // One ticket has many responses (1-to-many relationship).
+  responses Response[]
+
+  @@index([status])
+  @@index([priority])
+  @@index([createdAt])
+  @@map("tickets")
+}
+
+/// A response/reply added to a ticket (typically by a support agent).
+model Response {
+  id         Int      @id @default(autoincrement())
+  message    String
+  authorName String
+  // true when written by staff/admin, false for an end-user reply.
+  isStaff    Boolean  @default(true)
+  createdAt  DateTime @default(now())
+
+  // Foreign key to the parent ticket. Deleting a ticket cascades to its responses.
+  ticketId Int
+  ticket   Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@index([ticketId])
+  @@map("ticket_responses")
+}
