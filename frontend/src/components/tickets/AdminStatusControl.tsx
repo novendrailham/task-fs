@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { useAdmin } from "@/context/AdminContext";
 import { api, ApiError } from "@/lib/api";
+import { cn } from "@/lib/cn";
 import { ALLOWED_NEXT_STATUS, STATUS_META } from "@/lib/constants";
 import type { Ticket, TicketStatus } from "@/lib/types";
 
@@ -35,7 +36,7 @@ export function AdminStatusControl({
 
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Change status</p>
+      <p className="text-xs font-medium uppercase tracking-wide text-zinc-400">Change status</p>
       <div className="mt-2 flex flex-wrap gap-2">
         {nextStatuses.map((status) => (
           <Button
@@ -46,6 +47,9 @@ export function AdminStatusControl({
             disabled={pending !== null}
             onClick={() => changeStatus(status)}
           >
+            {pending !== status && (
+              <span className={cn("size-1.5 rounded-full", STATUS_META[status].dot)} aria-hidden />
+            )}
             Move to {STATUS_META[status].label}
           </Button>
         ))}

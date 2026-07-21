@@ -22,7 +22,7 @@ export function StatusFilter({
     <div
       role="tablist"
       aria-label="Filter tickets by status"
-      className="inline-flex flex-wrap gap-1 rounded-lg bg-slate-100 p-1"
+      className="inline-flex flex-wrap gap-0.5 rounded-lg bg-zinc-100 p-0.5"
     >
       {OPTIONS.map((opt) => {
         const active = value === opt.value;
@@ -35,8 +35,8 @@ export function StatusFilter({
             className={cn(
               "rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
               active
-                ? "bg-white text-slate-900 shadow-sm"
-                : "text-slate-500 hover:text-slate-700",
+                ? "bg-white text-zinc-900 shadow-sm ring-1 ring-zinc-200/70"
+                : "text-zinc-500 hover:text-zinc-900",
             )}
           >
             {opt.label}

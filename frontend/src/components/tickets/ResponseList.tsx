@@ -14,7 +14,7 @@ function initials(name: string): string {
 export function ResponseList({ responses }: { responses: TicketResponse[] }) {
   if (responses.length === 0) {
     return (
-      <p className="rounded-lg border border-dashed border-slate-200 bg-white px-4 py-6 text-center text-sm text-slate-400">
+      <p className="rounded-xl border border-dashed border-zinc-200 bg-white px-4 py-8 text-center text-sm text-zinc-400">
         No responses yet.
       </p>
     );
@@ -23,27 +23,29 @@ export function ResponseList({ responses }: { responses: TicketResponse[] }) {
   return (
     <ul className="space-y-3">
       {responses.map((response) => (
-        <li key={response.id} className="rounded-xl border border-slate-200 bg-white p-4">
+        <li key={response.id} className="rounded-xl border border-zinc-200 bg-white p-4">
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               <span
                 aria-hidden
-                className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-100 text-[11px] font-semibold text-indigo-700"
+                className="flex size-7 items-center justify-center rounded-full bg-zinc-900 text-[10px] font-semibold text-white"
               >
                 {initials(response.authorName)}
               </span>
-              <span className="text-sm font-medium text-slate-800">{response.authorName}</span>
+              <span className="text-sm font-medium text-zinc-800">{response.authorName}</span>
               {response.isStaff && (
-                <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-600 ring-1 ring-inset ring-indigo-600/20">
+                <span className="rounded-full bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-500">
                   Staff
                 </span>
               )}
             </div>
-            <time className="text-xs text-slate-400" dateTime={response.createdAt}>
+            <time className="text-xs tabular-nums text-zinc-400" dateTime={response.createdAt}>
               {formatDateTime(response.createdAt)}
             </time>
           </div>
-          <p className="mt-2 whitespace-pre-wrap text-sm text-slate-600">{response.message}</p>
+          <p className="mt-2.5 whitespace-pre-wrap text-sm leading-relaxed text-zinc-600">
+            {response.message}
+          </p>
         </li>
       ))}
     </ul>

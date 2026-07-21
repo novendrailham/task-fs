@@ -29,13 +29,13 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
+      <body className="flex min-h-full flex-col bg-zinc-50 text-zinc-900">
         <AdminProvider>
           <Header />
           <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
             {children}
           </main>
-          <footer className="border-t border-slate-200 py-6 text-center text-sm text-slate-400">
+          <footer className="border-t border-zinc-200/80 py-6 text-center text-xs text-zinc-400">
             Support Desk · Full-Stack Developer Assessment
           </footer>
         </AdminProvider>
